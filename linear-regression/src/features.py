@@ -120,7 +120,55 @@ def compute_vif(X):
 
 
 
+def clean_and_preprocess_data_unlogged(df, target_cols=['cnt'], feature_cols=None, cat_cols=None):
+    '''
+    The dataset comes uncleaned, raw and full of skewked distribution,
+    my goal here is to design a helper function, that takes in,
+    the raw features and target values, transform them on the basis of
+    planned transformations and give them back to the user,
+    here we will split the data into train test and train into train and validation set
+    apply transformation on X and y train val sets, and hald them back to users!
+    assuming X has features and not target variables, but still confirming.
+    '''
+    if isinstance(target_cols, str):
+            target_cols = [target_cols]
 
+    if feature_cols is None:
+        feature_cols = [
+            "holiday", "yr", "season", "weathersit",
+            "hr", "atemp", "hum", "windspeed"
+        ]
+
+    X = df.drop(columns=target_cols).copy()
+    
+    y = df[target_cols].copy()
+
+
+    if 'weathersit' in X.columns:
+        X['weathersit'] = X['weathersit'].replace(4, 3)
+
+    ## splitting the data !! 
+    X_train, X_test , y_train, y_test = train_test_split(
+        X, y, test_size=0.2, shuffle=False
+    )
+
+    split_idx = int(len(X_train) * 0.8)
+    X_tr = X_train.iloc[:split_idx].copy()
+    X_val = X_train.iloc[split_idx:].copy()
+    y_tr = y_train.iloc[ :split_idx ].copy()
+    y_val = y_train.iloc[split_idx: ].copy()
+
+    features = feature_cols
+
+    X_tr = X_tr[features]
+    X_val = X_val[features]
+
+
+    cat_cols = cat_cols if cat_cols is not None else ['season', 'weathersit', 'hr']
+    X_tr, X_val = one_hot_encode(X_tr, X_val, columns=cat_cols)
+
+
+    return X_tr, y_tr, X_val, y_val
 
 
 
