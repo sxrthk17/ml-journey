@@ -6,3 +6,5 @@ two resources i am currently following are: Introduction to Statisical Learning 
 Would update more !! 
 
 exam day push
+
+revised ML for exam
