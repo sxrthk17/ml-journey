@@ -8,3 +8,6 @@ Would update more !!
 exam day push
 
 revised ML for exam
+
+
+DBMS PAPER ON 1ST DEC, 
