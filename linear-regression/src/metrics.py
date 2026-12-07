@@ -68,6 +68,9 @@ def adjusted_r2score(X, y_true, y_pred):
     if n - p - 1 <=0:
         return 0.0
 
+    if n - 1 <= 0.0:
+        return 0.0
+
     adjusted_r2 = 1 - (sse/(n-p-1)) / (sst/ (n - 1))
 
     return adjusted_r2
