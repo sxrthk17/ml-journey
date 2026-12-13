@@ -2,12 +2,3 @@ Machine Learning has got all my attention, i have been attracted to how data flo
 
 Hey guys, in this repo i am trying to replicate every famour Machine Learning Algorithm!
 two resources i am currently following are: Introduction to Statisical Learning (python) and Hands-On machine learning !! 
-
-Would update more !! 
-
-exam day push
-
-revised ML for exam
-
-
-DBMS PAPER ON 1ST DEC, 
