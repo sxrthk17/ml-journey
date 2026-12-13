@@ -118,3 +118,28 @@ def average_residual_spread_by_hour(hr_val, residual):
     plt.legend()
     plt.tight_layout()
     plt.show()
+
+
+
+def compute_leverage(X):
+    X = np.asarray(X, dtype=float)
+
+    """H is leverage matrix, n is size of X and p is number of predictors including our dear intercept!"""
+
+    X = np.c_[np.ones(X.shape[0]), X] 
+    n = X.shape[0]
+    p = X.shape[1]
+
+    print(X.shape)
+
+    
+
+    XTX_inv = np.linalg.pinv(X.T @ X)
+
+    X_projected = X @ XTX_inv
+    
+    hadamard_grid = X_projected * X
+
+    h = np.sum(hadamard_grid, axis=1)
+
+    return h, n, p
