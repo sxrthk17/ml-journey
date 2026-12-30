@@ -19,7 +19,6 @@ class LoginScreen(GridLayout):
         self.meow = TextInput(multiline=False)
         self.add_widget(self.meow)
 
-
 class MyApp(App):
 
     def build(self):
